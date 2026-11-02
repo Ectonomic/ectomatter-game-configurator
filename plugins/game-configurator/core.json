@@ -1,0 +1,48 @@
+// The Game Configurator plugin: how each game starts once Steam hands it to
+// Ectomatter (its Compatibility setting names Ectomatter): the Proton build,
+// the game's prefix and Wine's tools for it, HDR, gamescope, the upgrades a
+// build can download, controllers, GameMode, MangoHud and more. Ectomatter
+// gives it what it knows of each game and of this computer, writes each
+// game's recipe from its answer, and starts the game from that recipe
+// (docs/core-protocol.md, section 11, A game's start).
+{
+  "id": "game-configurator",
+  "kind": "plugin",
+  "name": "Game Configurator",
+  "version": "1.0.0",
+  "protocol": 4,          // the core protocol it speaks
+  "ectomatter": "0.1.0",    // the oldest Ectomatter it runs on
+  "module": "core.wasm",  // built from module/ by tools/build-plugins.sh
+  "license": "GPL-3.0-only",
+  "description": "Proton, prefixes, gamescope, GameMode and MangoHud for each game.",
+  "glyph": "glyph.svg",   // Phosphor's game controller, Light (phosphoricons.com, MIT)
+  "adds": ["game"],       // a section on each game's page
+  "systems": ["linux"],   // Proton and its prefixes are Linux's
+  // it says how games start: in what, and with which variables (each with
+  // how its value is written), as Ectomatter writes no other
+  "uses": [{ "launch": {
+    "wrap": {
+      "gamescope": {
+        "options": {
+          "-W": "number", "-H": "number", "-w": "number", "-h": "number", "-r": "number",
+          "-F": "word", "-S": "word", "-f": null,
+          "--hdr-enabled": null, "--hdr-itm-enabled": null, "--hdr-itm-sdr-nits": "number", "--hdr-itm-target-nits": "number",
+          "--mangoapp": null
+        },
+        "last": "--"
+      },
+      "gamemoderun": {},
+      "mangohud": {}
+    },
+    // the programs its buttons run in a game's prefix
+    "tools": ["winecfg", "winetricks"],
+    "env": {
+      "PROTON_ENABLE_HDR": "number", "PROTON_DLSS_UPGRADE": "number", "PROTON_FSR4_UPGRADE": "number", "PROTON_XESS_UPGRADE": "number",
+      "PROTON_NO_NTSYNC": "number", "PROTON_NO_FSYNC": "number", "PROTON_USE_WINED3D": "number", "PROTON_LOG": "number",
+      "PROTON_ENABLE_WAYLAND": "number", "PROTON_PREFER_SDL": "number", "PROTON_USE_SDL": "number", "PROTON_DISABLE_HIDRAW": "number",
+      "PROTON_SONY_AUTO_XINPUT": "number", "PROTON_ENABLE_NVAPI": "number", "PROTON_HIDE_NVIDIA_GPU": "number",
+      "DXVK_HDR": "number", "DXVK_FRAME_RATE": "number", "VKD3D_FRAME_RATE": "number", "ENABLE_GAMESCOPE_WSI": "number",
+      "WINEDLLOVERRIDES": "list", "WINE_CPU_TOPOLOGY": "list", "SDL_GAMECONTROLLER_IGNORE_DEVICES": "list", "MANGOHUD_CONFIG": "list"
+    }
+  } }]
+}
